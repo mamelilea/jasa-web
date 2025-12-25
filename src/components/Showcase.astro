@@ -1,0 +1,49 @@
+---
+import { projects } from '../data/projects';
+---
+<section id="showcase" class="py-16 bg-white border-y border-[#e7ebf3]">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-[#0d121b] mb-4">Project yang Pernah Dibangun</h2>
+      <p class="text-slate-600">Beberapa hasil kolaborasi dengan teman-teman mahasiswa lain.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {projects.map((project) => (
+        <a href={project.link} target="_blank" rel="noopener noreferrer" class="flex flex-col bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl transition-all hover:-translate-y-1 block h-full group">
+          <div class="h-48 bg-slate-100 relative overflow-hidden">
+            {project.image ? (
+              <img 
+                src={project.image} 
+                alt={project.title} 
+                referrerpolicy="no-referrer"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                onerror={`this.onerror=null; this.src='https://placehold.co/600x400?text=${project.title.replace(/\\s+/g, '+')}';`}
+              />
+            ) : (
+              <div class="absolute inset-0 flex items-center justify-center text-slate-300 bg-slate-50">
+                <span class="material-symbols-outlined text-6xl opacity-20">{project.icon}</span>
+              </div>
+            )}
+            
+            <!-- Overlay with Launch Icon -->
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+               <span class="inline-flex items-center gap-2 bg-white/90 backdrop-blur text-[#0d121b] px-4 py-2 rounded-full text-sm font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                  Lihat Project <span class="material-symbols-outlined text-sm">open_in_new</span>
+               </span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="text-lg font-bold text-[#0d121b] mb-2 group-hover:text-primary transition-colors">{project.title}</h3>
+            <p class="text-slate-500 text-sm mb-4 line-clamp-2">{project.description}</p>
+            <div class="mt-auto flex flex-wrap gap-2">
+              {project.tags.map((tag) => (
+                <span class={`px-2.5 py-1 rounded-md text-xs font-semibold ${tag.colorClass}`}>{tag.name}</span>
+              ))}
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

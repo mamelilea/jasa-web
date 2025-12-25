@@ -1,0 +1,109 @@
+---
+
+---
+
+<header
+    class="sticky top-0 z-40 w-full bg-white/80 backdrop-blur-md border-b border-[#e7ebf3]"
+>
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <div
+                    class="flex items-center justify-center size-8 rounded-lg bg-primary/10 text-primary"
+                >
+                    <span class="material-symbols-outlined">terminal</span>
+                </div>
+                <span class="text-lg font-bold tracking-tight text-[#0d121b]"
+                    >Project Web</span
+                >
+            </div>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a
+                    class="text-sm font-medium text-[#0d121b] hover:text-primary transition-colors"
+                    href="#cara-kerja">Cara Kerja</a
+                >
+                <a
+                    class="text-sm font-medium text-[#0d121b] hover:text-primary transition-colors"
+                    href="#showcase">Showcase</a
+                >
+                <a
+                    class="text-sm font-medium text-[#0d121b] hover:text-primary transition-colors"
+                    href="#harga">Harga</a
+                >
+                <a
+                    class="text-sm font-medium text-[#0d121b] hover:text-primary transition-colors"
+                    href="#faq">FAQ</a
+                >
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="hidden md:block">
+                <a
+                    class="flex items-center justify-center rounded-xl bg-accent hover:bg-accent-hover text-[#0d121b] text-sm font-bold px-5 h-10 transition-colors shadow-sm cursor-pointer"
+                    href="#harga"
+                >
+                    Diskusi Project
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button
+                id="mobile-menu-btn"
+                class="md:hidden p-2 text-[#0d121b] hover:bg-slate-100 rounded-lg transition-colors"
+                aria-label="Toggle menu"
+            >
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div
+        id="mobile-menu"
+        class="hidden md:hidden border-t border-[#e7ebf3] bg-white absolute w-full left-0 shadow-lg"
+    >
+        <div class="flex flex-col p-4 gap-4">
+            <a
+                class="text-sm font-medium text-[#0d121b] hover:text-primary transition-colors p-2"
+                href="#cara-kerja">Cara Kerja</a
+            >
+            <a
+                class="text-sm font-medium text-[#0d121b] hover:text-primary transition-colors p-2"
+                href="#showcase">Showcase</a
+            >
+            <a
+                class="text-sm font-medium text-[#0d121b] hover:text-primary transition-colors p-2"
+                href="#harga">Harga</a
+            >
+            <a
+                class="text-sm font-medium text-[#0d121b] hover:text-primary transition-colors p-2"
+                href="#faq">FAQ</a
+            >
+            <a
+                class="flex items-center justify-center rounded-xl bg-accent hover:bg-accent-hover text-[#0d121b] text-sm font-bold px-5 h-10 transition-colors shadow-sm w-full"
+                href="#harga"
+            >
+                Diskusi Project
+            </a>
+        </div>
+    </div>
+</header>
+
+<script>
+    const btn = document.getElementById("mobile-menu-btn");
+    const menu = document.getElementById("mobile-menu");
+
+    btn?.addEventListener("click", () => {
+        menu?.classList.toggle("hidden");
+    });
+
+    // Close menu when clicking a link
+    menu?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+            menu.classList.add("hidden");
+        });
+    });
+</script>

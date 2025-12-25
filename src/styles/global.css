@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-primary: #135bec;
+  --color-secondary: #eef2ff;
+  --color-accent: #FDE047;
+  --color-accent-hover: #FACC15;
+  --color-background-light: #f8f9fc;
+  --color-background-dark: #101622;
+
+  /* Fonts */
+  --font-display: 'Lexend', sans-serif;
+  --font-body: 'Noto Sans', sans-serif;
+  
+  /* Border Radius */
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+/* Custom Utilities / Base Styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background-light text-[#0d121b] font-display antialiased;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
